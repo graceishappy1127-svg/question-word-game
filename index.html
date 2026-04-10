@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<!-- Open Graph / 微信分享 -->
+<meta property="og:title" content="课前小练习 - 6 个疑问词闯关">
+<meta property="og:description" content="和 Jessica 上课前，先来认识 What/Where/Who/When/How/Why 吧！4 关小游戏，边玩边记。">
+<meta property="og:image" content="/share-thumb.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link href="https://fonts.loli.net/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<title>课前小练习 - 斑马口语</title>
+<style>
+  :root {
+    --what: #FF5757;
+    --where: #36C9B8;
+    --who: #3DB0E0;
+    --when: #FF8C5A;
+    --how: #6DD4B8;
+    --why: #B87FD8;
+    --bg: #FFF8F0;
+    --text: #2D3436;
+    --success: #2ECC71;
+    --error: #E74C3C;
+    --gold: #F5A623;
+    --card-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    --card-shadow-hover: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+  }
+
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  body::before {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, #FFD1DC 0%, transparent 70%);
+    top: -60px; right: -80px;
+  }
+  body::after {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, #C5E8FF 0%, transparent 70%);
+    bottom: 40px; left: -60px;
+  }
+
+  .screen { display: none; min-height: 100vh; padding: 20px 16px; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== Start Screen ===== */
+  #start-screen {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, #FFF8F0 0%, #FFE8D6 50%, #FFDCC8 100%);
+  }
+  .start-title {
+    font-size: 30px; font-weight: 900; margin-bottom: 8px;
+    background: linear-gradient(135deg, #FF5757, #FF8C5A, #B87FD8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .start-subtitle { font-size: 16px; color: #666; margin-bottom: 40px; }
+  .start-words {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    margin-bottom: 40px; max-width: 320px;
+  }
+  .start-word {
+    padding: 10px 18px; border-radius: 22px; color: #fff;
+    font-size: 18px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    animation: bounce-float 2.5s ease-in-out infinite;
+  }
+  .start-word:nth-child(2) { animation-delay: 0.4s; }
+  .start-word:nth-child(3) { animation-delay: 0.8s; }
+  .start-word:nth-child(4) { animation-delay: 1.2s; }
+  .start-word:nth-child(5) { animation-delay: 1.6s; }
+  .start-word:nth-child(6) { animation-delay: 2.0s; }
+  @keyframes bounce-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-8px) scale(1.05); }
+    60% { transform: translateY(-3px) scale(1.02); }
+  }
+
+  .level-preview {
+    width: 100%; max-width: 320px; text-align: left; margin-bottom: 32px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .level-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; background: #fff; border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .level-item:nth-child(1) { border-left-color: var(--what); }
+  .level-item:nth-child(2) { border-left-color: var(--who); }
+  .level-item:nth-child(3) { border-left-color: var(--gold); }
+  .level-item:nth-child(4) { border-left-color: var(--why); }
+  .level-item:active { transform: scale(0.98); }
+  .level-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: #fff; flex-shrink: 0;
+  }
+  .level-item:nth-child(1) .level-icon { background: var(--what); }
+  .level-item:nth-child(2) .level-icon { background: var(--who); }
+  .level-item:nth-child(3) .level-icon { background: var(--gold); }
+  .level-item:nth-child(4) .level-icon { background: var(--why); }
+  .level-info h3 { font-size: 15px; font-weight: 700; }
+  .level-info p { font-size: 13px; color: #888; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 48px; border: none; border-radius: 28px;
+    font-size: 18px; font-weight: 700; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .btn:active { transform: scale(0.96) translateY(0); }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF5757, #FF8C5A);
+    color: #fff;
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 14px rgba(255,87,87,0.25); }
+    50% { box-shadow: 0 6px 28px rgba(255,87,87,0.45); }
+  }
+  .btn-secondary {
+    background: #fff; color: var(--text); border: 2px solid #e0e0e0;
+    padding: 12px 32px; font-size: 15px;
+  }
+  .btn-secondary:hover { border-color: #ccc; background: #FAFAFA; }
+  .btn-small { padding: 10px 24px; font-size: 14px; }
+
+  /* ===== Header ===== */
+  .game-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0 18px; position: relative;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #FF5757, #FF8C5A, #F5A623, #36C9B8, #3DB0E0, #B87FD8) 1;
+    margin-bottom: 8px;
+  }
+  .game-header h2 { font-size: 20px; font-weight: 800; }
+  .progress-dots { display: flex; gap: 6px; }
+  .progress-dot {
+    width: 28px; height: 10px; border-radius: 5px;
+    background: #e0e0e0; transition: background 0.3s, transform 0.3s;
+  }
+  .progress-dot.done { background: var(--success); }
+  .progress-dot.current { background: var(--gold); transform: scaleX(1.1); }
+
+  /* ===== Level 1: Matching ===== */
+  .match-area {
+    flex: 1; display: flex; flex-direction: column;
+    justify-content: center; gap: 0; position: relative;
+    padding: 10px 0;
+  }
+  .match-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; position: relative;
+  }
+  .match-card {
+    padding: 12px 16px; border-radius: 14px; font-size: 16px; font-weight: 700;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1); transition: all 0.2s;
+    position: relative; z-index: 2; min-width: 80px; text-align: center;
+  }
+  .match-left {
+    color: #fff; cursor: grab;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .match-left:active { cursor: grabbing; transform: scale(1.05); }
+  .match-right {
+    background: #fff; border: 2px solid #e0e0e0; cursor: pointer;
+  }
+  .match-right:active { border-color: #ccc; background: #FAFAFA; }
+  .match-card.matched {
+    opacity: 0.6; pointer-events: none;
+  }
+  .match-card.correct-flash {
+    animation: correctPulse 0.5s ease;
+  }
+  @keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  .match-card.wrong-flash {
+    animation: shake 0.4s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .match-instruction {
+    text-align: center; padding: 12px 0; color: #888; font-size: 14px;
+    font-weight: 600;
+  }
+  .match-score {
+    text-align: center; font-size: 18px; font-weight: 700; padding: 8px 0;
+    color: var(--gold);
+  }
+  .match-score .score-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    margin: 0 2px; vertical-align: middle;
+  }
+  .match-score .score-dot.filled { background: var(--gold); }
+  .match-score .score-dot.empty { background: #e0e0e0; }
+
+  /* Canvas for drawing lines */
+  #line-canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
+  }
+
+  /* ===== Level 2: Quiz ===== */
+  .quiz-container { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .quiz-question {
+    background: #fff; border-radius: 20px; padding: 24px;
+    box-shadow: var(--card-shadow); margin-bottom: 20px; text-align: center;
+    overflow: hidden; position: relative;
+  }
+  .quiz-question::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #FF5757, #FF8C5A, #B87FD8);
+  }
+  .quiz-speaker { font-size: 14px; color: #888; margin-bottom: 8px; }
+  .quiz-text { font-size: 20px; font-weight: 800; margin-bottom: 4px; line-height: 1.4; }
+  .quiz-translation { font-size: 14px; color: #999; }
+  .quiz-instruction { text-align: center; font-size: 14px; color: #888; margin-bottom: 12px; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    background: #fff; border: 2px solid #e8e8e8; border-radius: 14px;
+    padding: 16px 18px; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: baseline; gap: 8px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .quiz-option::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0; background: var(--gold); border-radius: 14px 0 0 14px;
+    transition: width 0.2s;
+  }
+  .quiz-option:hover { transform: translateY(-1px) scale(1.01); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .quiz-option:hover::before { width: 4px; }
+  .quiz-option:active { transform: scale(0.98); }
+  .quiz-option .label { font-weight: 700; color: #999; flex-shrink: 0; position: relative; }
+  .quiz-option .text-en { font-size: 15px; font-weight: 600; position: relative; }
+  .quiz-option .text-cn { font-size: 13px; color: #999; margin-top: 2px; position: relative; }
+  .cn-hidden { display: none !important; }
+  .quiz-option.correct {
+    border-color: var(--success); background: #E8F8F0;
+  }
+  .quiz-option.correct::before { width: 4px; background: var(--success); }
+  .quiz-option.wrong {
+    border-color: var(--error); background: #FDEDEE;
+  }
+  .quiz-option.wrong::before { width: 4px; background: var(--error); }
+  .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+
+  .quiz-feedback {
+    margin-top: 16px; padding: 14px 18px; border-radius: 14px;
+    font-size: 14px; line-height: 1.6; display: none;
+    border-left: 4px solid transparent;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.success { background: #E8F8F0; color: #1E8449; border-left-color: var(--success); }
+  .quiz-feedback.fail { background: #FDEDEE; color: #C0392B; border-left-color: var(--error); }
+
+  .quiz-progress {
+    text-align: center; padding: 12px 0; font-size: 14px; color: #888;
+  }
+
+  .quiz-next-btn {
+    margin-top: 12px; width: 100%;
+  }
+
+  /* ===== Level 3: Challenge ===== */
+  .challenge-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 18px; background: #fff; border-radius: 14px;
+    margin-bottom: 16px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--gold);
+  }
+  .challenge-timer { font-size: 18px; font-weight: 800; color: var(--gold); transition: color 0.3s; }
+  .challenge-timer.warning { color: var(--error); animation: timerPulse 0.5s ease-in-out infinite; }
+  @keyframes timerPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .challenge-progress { font-size: 14px; color: #888; font-weight: 600; }
+
+  /* ===== Transition ===== */
+  .transition-screen {
+    align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(180deg, #FFF8F0, #FFE8D6);
+  }
+  .transition-icon {
+    width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900; color: #fff;
+    background: linear-gradient(135deg, var(--gold), #FF8C5A);
+    box-shadow: 0 6px 20px rgba(245,166,35,0.3);
+    animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes bounceIn {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+    80% { transform: scale(0.95) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .transition-title { font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+  .transition-desc { font-size: 15px; color: #666; margin-bottom: 32px; line-height: 1.6; }
+
+  /* ===== Result Screen ===== */
+  #result-screen {
+    align-items: center; justify-content: center; text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(245,166,35,0.12) 0%, transparent 60%),
+      linear-gradient(180deg, #FFF8F0 0%, #FFE8D6 100%);
+  }
+  .result-stars { display: flex; gap: 12px; justify-content: center; margin: 16px 0; }
+  .result-stars .star-anim {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900;
+  }
+  .star-filled {
+    background: linear-gradient(135deg, #F5A623, #FF8C5A);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(245,166,35,0.35);
+  }
+  .star-empty {
+    background: #e8e8e8; color: #bbb;
+  }
+  .result-title { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+  .result-desc { font-size: 15px; color: #666; line-height: 1.7; margin-bottom: 32px; max-width: 300px; }
+  .result-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .result-share {
+    margin-top: 24px; font-size: 14px; color: #888;
+  }
+
+  /* ===== Confetti ===== */
+  .confetti-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 100; overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute; width: 10px; height: 10px; top: -20px;
+    animation: confettiFall 3s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== Animations ===== */
+  .fade-in {
+    animation: fadeIn 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .star-anim {
+    display: inline-block;
+    animation: starPop 0.4s ease forwards;
+    opacity: 0;
+  }
+  @keyframes starPop {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== Level 4: Scenario ===== */
+  .scenario-scene {
+    background: #fff; border-radius: 20px; padding: 24px;
+    box-shadow: var(--card-shadow); margin-bottom: 20px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .scenario-scene::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #3DB0E0, #B87FD8);
+  }
+  .scenario-emoji {
+    font-size: 13px; font-weight: 900; color: #fff; margin-bottom: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, #3DB0E0, #B87FD8);
+    box-shadow: 0 4px 14px rgba(61,176,224,0.25);
+    line-height: 1.2; text-align: center;
+  }
+  .scenario-text { font-size: 18px; font-weight: 700; line-height: 1.5; }
+
+  .scenario-instruction { text-align: center; font-size: 14px; color: #888; margin-bottom: 12px; }
+
+  /* ===== Level 4: Summary Card ===== */
+  .summary-card {
+    background: #fff; border-radius: 20px; padding: 28px 24px;
+    box-shadow: var(--card-shadow); text-align: center;
+    margin: 16px 0;
+  }
+  .summary-card h3 {
+    font-size: 22px; font-weight: 900; margin-bottom: 20px;
+  }
+  .summary-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; margin-bottom: 10px;
+    background: #F8F9FA; border-radius: 14px; text-align: left;
+    border-left: 4px solid transparent;
+    transition: transform 0.2s;
+  }
+  .summary-item:nth-child(2) { border-left-color: var(--who); }
+  .summary-item:nth-child(3) { border-left-color: var(--when); }
+  .summary-item:nth-child(4) { border-left-color: var(--how); }
+  .summary-item:last-of-type { margin-bottom: 0; }
+  .summary-item:active { transform: scale(0.98); }
+  .summary-item .summary-icon {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: #fff;
+  }
+  .summary-item:nth-child(2) .summary-icon { background: var(--who); }
+  .summary-item:nth-child(3) .summary-icon { background: var(--when); }
+  .summary-item:nth-child(4) .summary-icon { background: var(--how); }
+  .summary-item .summary-label {
+    font-size: 14px; color: #888; margin-bottom: 2px;
+  }
+  .summary-item .summary-phrase {
+    font-size: 17px; font-weight: 700; color: var(--text);
+  }
+  .summary-item .summary-cn {
+    font-size: 13px; color: #999; margin-top: 2px;
+  }
+  .summary-encourage {
+    margin-top: 20px; font-size: 16px; font-weight: 700;
+    color: var(--gold); line-height: 1.6;
+    background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(255,87,87,0.08));
+    padding: 12px 16px; border-radius: 12px;
+  }
+
+  /* ===== Audio Button ===== */
+  .audio-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #F0F0F0; border: none; cursor: pointer;
+    flex-shrink: 0; transition: background 0.2s, transform 0.15s;
+    padding: 0; margin-left: auto;
+  }
+  .audio-btn:active { transform: scale(0.9); background: #E0E0E0; }
+  .audio-btn svg { width: 16px; height: 16px; fill: #666; }
+  .audio-btn.playing svg { fill: var(--gold); }
+
+  .start-word { cursor: pointer; }
+  .quiz-question.has-audio { cursor: pointer; }
+  .quiz-question.has-audio:active { background: #FAFAFA; }
+
+  .quiz-option { align-items: center; }
+  .quiz-option .option-content { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ===== Start Screen ===== -->
+<div id="start-screen" class="screen active">
+  <div class="start-title">课前小练习</div>
+  <div class="start-subtitle">和 Jessica 上课前，先来练一练吧！</div>
+
+  <div class="start-words">
+    <span class="start-word" style="background:var(--what)" onclick="playAudio('audio/what.wav')">What</span>
+    <span class="start-word" style="background:var(--where)" onclick="playAudio('audio/where.wav')">Where</span>
+    <span class="start-word" style="background:var(--who)" onclick="playAudio('audio/who.wav')">Who</span>
+    <span class="start-word" style="background:var(--when)" onclick="playAudio('audio/when.wav')">When</span>
+    <span class="start-word" style="background:var(--how)" onclick="playAudio('audio/how.wav')">How</span>
+    <span class="start-word" style="background:var(--why)" onclick="playAudio('audio/why.wav')">Why</span>
+  </div>
+
+  <div class="level-preview">
+    <div class="level-item">
+      <div class="level-icon">1</div>
+      <div class="level-info">
+        <h3>连连看</h3>
+        <p>它们在问什么？连一连</p>
+      </div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">2</div>
+      <div class="level-info">
+        <h3>听问题选答案</h3>
+        <p>Jessica 问你，选对的回答</p>
+      </div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">3</div>
+      <div class="level-info">
+        <h3>闯关挑战</h3>
+        <p>混合出题，看你能拿几颗星</p>
+      </div>
+    </div>
+    <div class="level-item">
+      <div class="level-icon">4</div>
+      <div class="level-info">
+        <h3>跟 Jessica 说暗号</h3>
+        <p>学会 3 个课堂求助小技巧</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="startGame()">开始闯关！</button>
+</div>
+
+<!-- ===== Level 1: Matching ===== -->
+<div id="level1-screen" class="screen">
+  <div class="game-header">
+    <h2>第 1 关 · 连连看</h2>
+    <div class="progress-dots">
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+  </div>
+
+  <div class="match-instruction">用手指从左边拖到右边连起来吧！</div>
+
+  <div class="match-area" id="match-area">
+    <canvas id="line-canvas"></canvas>
+    <!-- rows generated by JS -->
+  </div>
+
+  <div class="match-score" id="match-score">0 / 6</div>
+</div>
+
+<!-- ===== Level Transition ===== -->
+<div id="transition-screen" class="screen transition-screen">
+  <div class="transition-icon" id="trans-icon"></div>
+  <div class="transition-title" id="trans-title"></div>
+  <div class="transition-desc" id="trans-desc"></div>
+  <button class="btn btn-primary" id="trans-btn" onclick="onTransitionNext()">继续</button>
+</div>
+
+<!-- ===== Level 2: Quiz ===== -->
+<div id="level2-screen" class="screen">
+  <div class="game-header">
+    <h2>第 2 关 · 听问题选答案</h2>
+    <div class="progress-dots">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+  </div>
+
+  <div class="quiz-container" id="quiz-container">
+    <!-- generated by JS -->
+  </div>
+</div>
+
+<!-- ===== Level 3: Challenge ===== -->
+<div id="level3-screen" class="screen">
+  <div class="game-header">
+    <h2>第 3 关 · 闯关挑战</h2>
+    <div class="progress-dots">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+    </div>
+  </div>
+
+  <div class="challenge-header">
+    <div class="challenge-timer" id="challenge-timer">⏱ 1:30</div>
+    <div class="challenge-progress" id="challenge-progress">第 1/8 题</div>
+  </div>
+
+  <div id="challenge-content">
+    <!-- generated by JS: mix of match-mini and quiz -->
+  </div>
+</div>
+
+<!-- ===== Level 4: Scenario ===== -->
+<div id="level4-screen" class="screen">
+  <div class="game-header">
+    <h2>第 4 关 · 跟 Jessica 说暗号</h2>
+    <div class="progress-dots">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+    </div>
+  </div>
+
+  <div class="quiz-container" id="scenario-container">
+    <!-- generated by JS -->
+  </div>
+</div>
+
+<!-- ===== Level 4: Summary Card ===== -->
+<div id="level4-summary-screen" class="screen transition-screen">
+  <div class="summary-card fade-in">
+    <h3>你学会了 3 个暗号！</h3>
+    <div class="summary-item">
+      <div class="summary-icon">1</div>
+      <div>
+        <div class="summary-label">听不懂？</div>
+        <div class="summary-phrase">"Say it again!"</div>
+        <div class="summary-cn">让她重复一遍</div>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-icon">2</div>
+      <div>
+        <div class="summary-label">不会答？</div>
+        <div class="summary-phrase">"I don't know."</div>
+        <div class="summary-cn">让她给你提示</div>
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-icon">3</div>
+      <div>
+        <div class="summary-label">想说但说不出？</div>
+        <div class="summary-phrase">慢慢说就好</div>
+        <div class="summary-cn">Jessica 会耐心等你</div>
+      </div>
+    </div>
+    <div class="summary-encourage">说错了也很棒！开口就是进步！</div>
+  </div>
+  <button class="btn btn-primary" onclick="onSummaryNext()" style="margin-top:24px">看看我的成绩 →</button>
+</div>
+
+<!-- ===== Result Screen ===== -->
+<div id="result-screen" class="screen">
+  <div class="result-title" id="result-title">太棒了！</div>
+  <div class="result-stars" id="result-stars"></div>
+  <div class="result-desc" id="result-desc"></div>
+  <div class="result-buttons">
+    <button class="btn btn-secondary" onclick="restartGame()">再玩一次</button>
+    <button class="btn btn-primary" onclick="viewPoster()">查看海报</button>
+  </div>
+  <div class="result-share">发给爸爸妈妈看看我的成绩！</div>
+</div>
+
+<script>
+const CHALLENGE_TIME_LIMIT = 90;
+
+// ===== Data =====
+const WORDS = [
+  { word: 'What',  color: '#FF5757', meaning: '什么', meaningFull: '什么东西/什么事', audio: 'audio/what.wav' },
+  { word: 'Where', color: '#36C9B8', meaning: '哪里', meaningFull: '在哪里', audio: 'audio/where.wav' },
+  { word: 'Who',   color: '#3DB0E0', meaning: '谁',   meaningFull: '谁/什么人', audio: 'audio/who.wav' },
+  { word: 'When',  color: '#FF8C5A', meaning: '什么时候', meaningFull: '什么时候', audio: 'audio/when.wav' },
+  { word: 'How',   color: '#6DD4B8', meaning: '怎么样', meaningFull: '怎么样/用什么方式', audio: 'audio/how.wav' },
+  { word: 'Why',   color: '#B87FD8', meaning: '为什么', meaningFull: '为什么/什么原因', audio: 'audio/why.wav' },
+];
+
+const QUIZ_DATA = [
+  {
+    question: "What's your favorite food?",
+    translation: "你最喜欢的食物是什么？",
+    keyword: "What",
+    audio: 'audio/q1.wav',
+    correct: { en: "I like pizza.", cn: "我喜欢披萨。", audio: 'audio/q1_a.wav' },
+    wrongs: [
+      { en: "On the table.", cn: "在桌子上。", audio: 'audio/q1_b.wav' },
+      { en: "Because it's yummy.", cn: "因为它很好吃。", audio: 'audio/q1_c.wav' },
+    ],
+    feedback: "What 在问「什么」，所以要回答一个东西或一件事",
+    hint: "What 在问「什么」哦，想想看什么答案说的是一个东西？",
+  },
+  {
+    question: "Where is the cat?",
+    translation: "猫在哪里？",
+    keyword: "Where",
+    audio: 'audio/q2.wav',
+    correct: { en: "It's on the bed.", cn: "它在床上。", audio: 'audio/q2_a.wav' },
+    wrongs: [
+      { en: "It's a cat.", cn: "它是一只猫。", audio: 'audio/q2_b.wav' },
+      { en: "Because it's cute.", cn: "因为它很可爱。", audio: 'audio/q2_c.wav' },
+    ],
+    feedback: "Where 在问「哪里」，所以要回答一个地方",
+    hint: "Where 在问「哪里」哦，想想看什么答案说的是一个地方？",
+  },
+  {
+    question: "Who is your best friend?",
+    translation: "谁是你最好的朋友？",
+    keyword: "Who",
+    audio: 'audio/q3.wav',
+    correct: { en: "My best friend is Lily.", cn: "我最好的朋友是 Lily。", audio: 'audio/q3_a.wav' },
+    wrongs: [
+      { en: "After school.", cn: "放学后。", audio: 'audio/q3_b.wav' },
+      { en: "I like dogs.", cn: "我喜欢狗。", audio: 'audio/q3_c.wav' },
+    ],
+    feedback: "Who 在问「谁」，所以要回答一个人",
+    hint: "Who 在问「谁」哦，想想看什么答案说的是一个人？",
+  },
+  {
+    question: "When do you go to school?",
+    translation: "你什么时候去上学？",
+    keyword: "When",
+    audio: 'audio/q4.wav',
+    correct: { en: "In the morning.", cn: "在早上。", audio: 'audio/q4_a.wav' },
+    wrongs: [
+      { en: "It's a school.", cn: "它是一所学校。", audio: 'audio/q4_b.wav' },
+      { en: "My mom.", cn: "我妈妈。", audio: 'audio/q4_c.wav' },
+    ],
+    feedback: "When 在问「什么时候」，所以要回答一个时间",
+    hint: "When 在问「什么时候」哦，想想看什么答案说的是一个时间？",
+  },
+  {
+    question: "How are you?",
+    translation: "你好吗？",
+    keyword: "How",
+    audio: 'audio/q5.wav',
+    correct: { en: "I'm happy!", cn: "我很开心！", audio: 'audio/q5_a.wav' },
+    wrongs: [
+      { en: "Because it's fun.", cn: "因为它很有趣。", audio: 'audio/q5_b.wav' },
+      { en: "At home.", cn: "在家里。", audio: 'audio/q5_c.wav' },
+    ],
+    feedback: "How 在问「怎么样」，所以要回答一种感受或方式",
+    hint: "How 在问「怎么样」哦，想想看什么答案说的是一种感受？",
+  },
+  {
+    question: "Why do you like dogs?",
+    translation: "你为什么喜欢狗？",
+    keyword: "Why",
+    audio: 'audio/q6.wav',
+    correct: { en: "Because they are cute!", cn: "因为它们很可爱！", audio: 'audio/q6_a.wav' },
+    wrongs: [
+      { en: "I have two dogs.", cn: "我有两只狗。", audio: 'audio/q6_b.wav' },
+      { en: "In the park.", cn: "在公园里。", audio: 'audio/q6_c.wav' },
+    ],
+    feedback: "Why 在问「为什么」，用 Because... 开头就对了",
+    hint: "Why 在问「为什么」哦，想想看什么答案用了 Because 开头？",
+  },
+];
+
+// ===== Level 4: Scenario Data =====
+const SCENARIO_DATA = [
+  {
+    label: '场景 1',
+    scene: 'Jessica 说了一句话，你没听清楚',
+    correct: '说 "Say it again!"',
+    wrongs: ['不说话，等着', '直接退出课堂'],
+    feedbackOk: '对啦！说 "Say it again!" Jessica 就会再说一遍',
+    feedbackWrong: '其实你可以跟 Jessica 说 "Say it again!" 她会再说一遍的！',
+  },
+  {
+    label: '场景 2',
+    scene: 'Jessica 问你一个问题，你不知道答案',
+    correct: '说 "I don\'t know."',
+    wrongs: ['一直沉默不说话', '让妈妈帮你回答'],
+    feedbackOk: '没错！说 "I don\'t know." Jessica 就会给你提示',
+    feedbackWrong: '别担心，跟 Jessica 说 "I don\'t know." 她会给你提示的！',
+  },
+  {
+    label: '场景 3',
+    scene: '你想说一个词但想不起来怎么说',
+    correct: '慢慢想，慢慢说',
+    wrongs: ['着急地乱说一通', '不说了，跳过'],
+    feedbackOk: '对啦！慢慢说就好，Jessica 会耐心等你的',
+    feedbackWrong: '别着急哦，慢慢说就好，Jessica 会耐心等你的！',
+  },
+  {
+    label: '场景 4',
+    scene: 'Jessica 说话太快了，你没跟上',
+    correct: '说 "Say it again!"',
+    wrongs: ['假装听懂了说 Yes', '关掉声音'],
+    feedbackOk: '对啦！说 "Say it again!" Jessica 就会再说一遍',
+    feedbackWrong: '没关系，跟 Jessica 说 "Say it again!" 她会慢慢再说一遍！',
+  },
+  {
+    label: '场景 5',
+    scene: 'Jessica 问 "What\'s your favorite color?"\n你听懂了但不会说英文',
+    correct: '说 "I don\'t know." 让她给提示',
+    wrongs: ['不回答', '说中文"我喜欢蓝色"'],
+    feedbackOk: '真棒！说 "I don\'t know." Jessica 会教你怎么说',
+    feedbackWrong: '试试说 "I don\'t know." 吧，Jessica 会教你怎么用英文说！',
+  },
+  {
+    label: '场景 6',
+    scene: '你说错了一个词，Jessica 好像没明白',
+    correct: '没关系，再说一次',
+    wrongs: ['觉得丢人，不想说了', '让爸爸妈妈帮忙'],
+    feedbackOk: '说错了也很棒！再试一次就好，开口就是进步',
+    feedbackWrong: '说错了没关系的！再说一次就好，Jessica 不会笑你的！',
+  },
+];
+
+// ===== State =====
+let matchedCount = 0;
+let matchConnections = {}; // leftWord -> rightMeaning
+let dragging = null;
+let dragLine = null;
+let quizIndex = 0;
+let quizErrors = 0;
+let challengeIndex = 0;
+let challengeErrors = 0;
+let challengeQuestions = [];
+let challengeTimer = null;
+let challengeSeconds = 0;
+let scenarioIndex = 0;
+let scenarioErrors = 0;
+let transitionNext = null;
+let totalGameErrors = 0;
+
+// ===== Audio =====
+let currentAudio = null;
+const SPEAKER_SVG = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>';
+
+function playAudio(src) {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+  currentAudio = new Audio(src);
+  currentAudio.play().catch(() => {});
+  trackEvent('audio_play', { src });
+}
+
+// ===== Analytics =====
+const SESSION_ID = localStorage.getItem('qwg_sid') || (() => {
+  const id = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+  localStorage.setItem('qwg_sid', id);
+  return id;
+})();
+
+function trackEvent(name, data) {
+  fetch('/api/events', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event: name, data: data || {}, sessionId: SESSION_ID, timestamp: new Date().toISOString() }),
+  }).catch(() => {});
+}
+
+// Track page view on load
+trackEvent('page_view');
+
+// ===== Utility =====
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function vibrate(ms) {
+  if (navigator.vibrate) navigator.vibrate(ms);
+}
+
+function spawnConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  const colors = ['#FF5757','#36C9B8','#3DB0E0','#FF8C5A','#6DD4B8','#B87FD8','#F5A623','#E74C3C'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 1.5 + 's';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.remove(), 4000);
+}
+
+function updateMatchScore(count) {
+  const el = document.getElementById('match-score');
+  let dots = '';
+  for (let i = 0; i < 6; i++) {
+    dots += `<span class="score-dot ${i < count ? 'filled' : 'empty'}"></span>`;
+  }
+  el.innerHTML = `${dots} <span style="margin-left:6px">${count} / 6</span>`;
+}
+
+// ===== Game Start =====
+function startGame() {
+  matchedCount = 0;
+  matchConnections = {};
+  quizIndex = 0;
+  quizErrors = 0;
+  challengeIndex = 0;
+  challengeErrors = 0;
+  scenarioIndex = 0;
+  scenarioErrors = 0;
+  totalGameErrors = 0;
+  trackEvent('game_start');
+  initLevel1();
+  showScreen('level1-screen');
+}
+
+function restartGame() {
+  startGame();
+}
+
+function viewPoster() {
+  window.open('poster.html', '_blank');
+}
+
+// ===== Level 1: Matching =====
+function initLevel1() {
+  matchedCount = 0;
+  matchConnections = {};
+  const area = document.getElementById('match-area');
+  const canvas = document.getElementById('line-canvas');
+
+  // Clear existing rows but keep canvas
+  area.querySelectorAll('.match-row').forEach(r => r.remove());
+
+  const shuffledRight = shuffle(WORDS);
+
+  WORDS.forEach((w, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+
+    const left = document.createElement('div');
+    left.className = 'match-card match-left';
+    left.style.background = w.color;
+    left.textContent = w.word;
+    left.dataset.word = w.word;
+
+    const right = document.createElement('div');
+    right.className = 'match-card match-right';
+    right.textContent = shuffledRight[i].meaning;
+    right.dataset.meaning = shuffledRight[i].word;
+
+    row.appendChild(left);
+    row.appendChild(right);
+    area.appendChild(row);
+  });
+
+  updateMatchScore(0);
+
+  // Setup canvas
+  requestAnimationFrame(() => {
+    resizeCanvas();
+    clearCanvas();
+  });
+
+  if (!window._dragHandlersSet) {
+    setupDragHandlers();
+    window._dragHandlersSet = true;
+  }
+}
+
+function resizeCanvas() {
+  const area = document.getElementById('match-area');
+  const canvas = document.getElementById('line-canvas');
+  canvas.width = area.offsetWidth;
+  canvas.height = area.offsetHeight;
+}
+
+function clearCanvas() {
+  const canvas = document.getElementById('line-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function drawConnections() {
+  clearCanvas();
+  const canvas = document.getElementById('line-canvas');
+  const ctx = canvas.getContext('2d');
+  const area = document.getElementById('match-area');
+  const areaRect = area.getBoundingClientRect();
+
+  Object.entries(matchConnections).forEach(([word, meaning]) => {
+    const leftEl = area.querySelector(`.match-left[data-word="${word}"]`);
+    const rightEl = area.querySelector(`.match-right[data-meaning="${meaning}"]`);
+    if (!leftEl || !rightEl) return;
+
+    const lr = leftEl.getBoundingClientRect();
+    const rr = rightEl.getBoundingClientRect();
+
+    const x1 = lr.right - areaRect.left;
+    const y1 = lr.top + lr.height / 2 - areaRect.top;
+    const x2 = rr.left - areaRect.left;
+    const y2 = rr.top + rr.height / 2 - areaRect.top;
+
+    const wordData = WORDS.find(w => w.word === word);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = wordData ? wordData.color : '#27AE60';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  });
+}
+
+function drawTempLine(x1, y1, x2, y2) {
+  drawConnections();
+  const canvas = document.getElementById('line-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.strokeStyle = '#ccc';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.setLineDash([6, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function setupDragHandlers() {
+  const area = document.getElementById('match-area');
+  const areaRect = () => area.getBoundingClientRect();
+  let dragStartTime = 0;
+  let dragMoved = false;
+
+  function getTouch(e) {
+    if (e.touches) return e.touches[0];
+    return e;
+  }
+
+  function onStart(e) {
+    const t = getTouch(e);
+    const target = document.elementFromPoint(t.clientX, t.clientY);
+    if (!target || !target.classList.contains('match-left') || target.classList.contains('matched')) return;
+    e.preventDefault();
+    dragging = target;
+    dragStartTime = Date.now();
+    dragMoved = false;
+    const wordData = WORDS.find(w => w.word === target.dataset.word);
+    if (wordData) playAudio(wordData.audio);
+    resizeCanvas();
+  }
+
+  function onMove(e) {
+    if (!dragging) return;
+    e.preventDefault();
+    dragMoved = true;
+    const t = getTouch(e);
+    const ar = areaRect();
+    const lr = dragging.getBoundingClientRect();
+    const x1 = lr.right - ar.left;
+    const y1 = lr.top + lr.height / 2 - ar.top;
+    const x2 = t.clientX - ar.left;
+    const y2 = t.clientY - ar.top;
+    drawTempLine(x1, y1, x2, y2);
+  }
+
+  function onEnd(e) {
+    if (!dragging) return;
+    const elapsed = Date.now() - dragStartTime;
+    const t = e.changedTouches ? e.changedTouches[0] : e;
+    const target = document.elementFromPoint(t.clientX, t.clientY);
+
+    const word = dragging.dataset.word;
+
+    if (target && target.classList.contains('match-right') && !target.classList.contains('matched')) {
+      const meaning = target.dataset.meaning;
+      if (word === meaning) {
+        // Correct!
+        matchConnections[word] = meaning;
+        dragging.classList.add('matched', 'correct-flash');
+        target.classList.add('matched', 'correct-flash');
+        target.style.borderColor = WORDS.find(w => w.word === word).color;
+        target.style.background = WORDS.find(w => w.word === word).color + '15';
+        matchedCount++;
+        vibrate(30);
+        updateMatchScore(matchedCount);
+
+        if (matchedCount === 6) {
+          trackEvent('level1_complete');
+          setTimeout(() => {
+            spawnConfetti();
+            setTimeout(() => showTransition(
+              'OK!',
+              '太棒了！',
+              '你认识所有的疑问词啦！\n接下来 Jessica 要考考你……',
+              () => { initLevel2(); showScreen('level2-screen'); }
+            ), 600);
+          }, 400);
+        }
+      } else {
+        // Wrong
+        target.classList.add('wrong-flash');
+        vibrate(100);
+        setTimeout(() => target.classList.remove('wrong-flash'), 400);
+      }
+    }
+
+    dragging = null;
+    drawConnections();
+  }
+
+  area.addEventListener('touchstart', onStart, { passive: false });
+  area.addEventListener('touchmove', onMove, { passive: false });
+  area.addEventListener('touchend', onEnd, { passive: false });
+  area.addEventListener('mousedown', onStart);
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onEnd);
+}
+
+// ===== Transition =====
+function showTransition(icon, title, desc, nextFn) {
+  document.getElementById('trans-icon').textContent = icon;
+  document.getElementById('trans-title').textContent = title;
+  document.getElementById('trans-desc').textContent = desc;
+  transitionNext = nextFn;
+  showScreen('transition-screen');
+}
+
+function onTransitionNext() {
+  if (transitionNext) transitionNext();
+}
+
+// ===== Level 2: Quiz =====
+function initLevel2() {
+  quizIndex = 0;
+  quizErrors = 0;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  const q = QUIZ_DATA[quizIndex];
+
+  const options = shuffle([
+    { ...q.correct, isCorrect: true },
+    { ...q.wrongs[0], isCorrect: false },
+    { ...q.wrongs[1], isCorrect: false },
+  ]);
+  const labels = ['A', 'B', 'C'];
+
+  container.innerHTML = `
+    <div class="quiz-question has-audio fade-in" onclick="playAudio('${q.audio}')">
+      <div class="quiz-speaker">Jessica 问你：</div>
+      <div class="quiz-text">${q.question}</div>
+      <div class="quiz-translation cn-hidden">（${q.translation}）</div>
+    </div>
+    <div class="quiz-instruction">选一个合适的回答：</div>
+    <div class="quiz-options" id="quiz-options">
+      ${options.map((opt, i) => `
+        <div class="quiz-option fade-in" style="animation-delay:${i * 0.1}s"
+             data-correct="${opt.isCorrect}" data-audio="${opt.audio}" onclick="onQuizSelect(this)">
+          <div class="option-content">
+            <span class="label">${labels[i]}.</span>
+            <span class="text-en">${opt.en}</span>
+            <div class="text-cn cn-hidden">（${opt.cn}）</div>
+          </div>
+          <button class="audio-btn" onclick="event.stopPropagation();playAudio('${opt.audio}')">${SPEAKER_SVG}</button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="btn btn-primary btn-small quiz-next-btn" id="quiz-next-btn"
+            style="display:none" onclick="nextQuiz()">下一题 →</button>
+    <div class="quiz-progress">第 ${quizIndex + 1} / 6 题</div>
+  `;
+
+  // Auto-play question audio
+  setTimeout(() => playAudio(q.audio), 300);
+}
+
+function onQuizSelect(el) {
+  if (el.dataset.audio) playAudio(el.dataset.audio);
+  const isCorrect = el.dataset.correct === 'true';
+  const q = QUIZ_DATA[quizIndex];
+  const feedback = document.getElementById('quiz-feedback');
+  const options = document.querySelectorAll('#quiz-options .quiz-option');
+
+  if (isCorrect) {
+    el.classList.add('correct');
+    options.forEach(o => o.classList.add('disabled'));
+    feedback.className = 'quiz-feedback show success fade-in';
+    feedback.textContent = '答对了！' + q.feedback;
+    vibrate(30);
+    document.getElementById('quiz-next-btn').style.display = 'block';
+    document.querySelectorAll('#quiz-container .cn-hidden').forEach(e => e.classList.remove('cn-hidden'));
+  } else {
+    el.classList.add('wrong');
+    el.classList.add('disabled');
+    quizErrors++;
+    totalGameErrors++;
+    feedback.className = 'quiz-feedback show fail fade-in';
+    feedback.textContent = '提示：' + q.hint;
+    vibrate(100);
+  }
+}
+
+function nextQuiz() {
+  quizIndex++;
+  if (quizIndex >= QUIZ_DATA.length) {
+    trackEvent('level2_complete', { errors: quizErrors });
+    showTransition(
+      'GO',
+      '准备好了吗？',
+      '限时 90 秒，混合出题！\n看看你能拿几颗星',
+      () => { initLevel3(); showScreen('level3-screen'); }
+    );
+  } else {
+    renderQuiz();
+  }
+}
+
+// ===== Level 3: Challenge =====
+function initLevel3() {
+  challengeIndex = 0;
+  challengeErrors = 0;
+  challengeSeconds = CHALLENGE_TIME_LIMIT;
+
+  // Generate 8 questions: 4 matching-type + 4 quiz-type, shuffled
+  const matchQs = shuffle(WORDS).slice(0, 4).map(w => ({
+    type: 'match',
+    data: w,
+  }));
+  const quizQs = shuffle([...QUIZ_DATA]).slice(0, 4).map(q => ({
+    type: 'quiz',
+    data: q,
+  }));
+  challengeQuestions = shuffle([...matchQs, ...quizQs]);
+
+  // Start countdown timer
+  updateTimer();
+  challengeTimer = setInterval(() => {
+    challengeSeconds--;
+    updateTimer();
+    if (challengeSeconds <= 0) {
+      clearInterval(challengeTimer);
+      onChallengeTimeUp();
+    }
+  }, 1000);
+
+  renderChallenge();
+}
+
+function updateTimer() {
+  const min = Math.floor(challengeSeconds / 60);
+  const sec = challengeSeconds % 60;
+  const timerEl = document.getElementById('challenge-timer');
+  timerEl.textContent = `⏱ ${min}:${sec.toString().padStart(2, '0')}`;
+  if (challengeSeconds <= 15) {
+    timerEl.classList.add('warning');
+  } else {
+    timerEl.classList.remove('warning');
+  }
+}
+
+function renderChallenge() {
+  const container = document.getElementById('challenge-content');
+  document.getElementById('challenge-progress').textContent =
+    `第 ${challengeIndex + 1} / 8 题`;
+
+  const q = challengeQuestions[challengeIndex];
+
+  if (q.type === 'match') {
+    // Mini matching: show one word, pick from 4 meanings
+    const w = q.data;
+    const wrongOptions = shuffle(WORDS.filter(x => x.word !== w.word)).slice(0, 3);
+    const options = shuffle([w, ...wrongOptions]);
+
+    container.innerHTML = `
+      <div class="quiz-question has-audio fade-in" onclick="playAudio('${w.audio}')">
+        <div class="quiz-speaker">这个词在问什么？</div>
+        <div class="quiz-text" style="color:${w.color}">${w.word}</div>
+      </div>
+      <div class="quiz-options" id="challenge-options">
+        ${options.map((opt, i) => `
+          <div class="quiz-option fade-in" style="animation-delay:${i * 0.08}s"
+               data-correct="${opt.word === w.word}" onclick="onChallengeSelect(this)">
+            <div>
+              <span class="text-en">${opt.meaningFull}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="challenge-feedback"></div>
+      <button class="btn btn-primary btn-small quiz-next-btn" id="challenge-next-btn"
+              style="display:none" onclick="nextChallenge()">下一题 →</button>
+    `;
+
+    // Auto-play word audio
+    setTimeout(() => playAudio(w.audio), 300);
+  } else {
+    // Quiz type
+    const qd = q.data;
+    const options = shuffle([
+      { ...qd.correct, isCorrect: true },
+      { ...qd.wrongs[0], isCorrect: false },
+      { ...qd.wrongs[1], isCorrect: false },
+    ]);
+    const labels = ['A', 'B', 'C'];
+
+    container.innerHTML = `
+      <div class="quiz-question has-audio fade-in" onclick="playAudio('${qd.audio}')">
+        <div class="quiz-speaker">Jessica 问你：</div>
+        <div class="quiz-text">${qd.question}</div>
+        <div class="quiz-translation cn-hidden">（${qd.translation}）</div>
+      </div>
+      <div class="quiz-options" id="challenge-options">
+        ${options.map((opt, i) => `
+          <div class="quiz-option fade-in" style="animation-delay:${i * 0.08}s"
+               data-correct="${opt.isCorrect}" data-audio="${opt.audio}" onclick="onChallengeSelect(this)">
+            <div class="option-content">
+              <span class="label">${labels[i]}.</span>
+              <span class="text-en">${opt.en}</span>
+              <div class="text-cn cn-hidden">（${opt.cn}）</div>
+            </div>
+            <button class="audio-btn" onclick="event.stopPropagation();playAudio('${opt.audio}')">${SPEAKER_SVG}</button>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="challenge-feedback"></div>
+      <button class="btn btn-primary btn-small quiz-next-btn" id="challenge-next-btn"
+              style="display:none" onclick="nextChallenge()">下一题 →</button>
+    `;
+
+    // Auto-play question audio
+    setTimeout(() => playAudio(qd.audio), 300);
+  }
+}
+
+function onChallengeSelect(el) {
+  const optAudio = el.dataset.audio;
+  if (optAudio) playAudio(optAudio);
+  const isCorrect = el.dataset.correct === 'true';
+  const feedback = document.getElementById('challenge-feedback');
+  const options = document.querySelectorAll('#challenge-options .quiz-option');
+
+  if (isCorrect) {
+    el.classList.add('correct');
+    options.forEach(o => o.classList.add('disabled'));
+    feedback.className = 'quiz-feedback show success fade-in';
+    feedback.textContent = '答对了！';
+    vibrate(30);
+    document.getElementById('challenge-next-btn').style.display = 'block';
+    document.querySelectorAll('#challenge-content .cn-hidden').forEach(e => e.classList.remove('cn-hidden'));
+  } else {
+    el.classList.add('wrong');
+    el.classList.add('disabled');
+    challengeErrors++;
+    totalGameErrors++;
+    feedback.className = 'quiz-feedback show fail fade-in';
+    feedback.textContent = '再想想？';
+    vibrate(100);
+  }
+}
+
+function onChallengeTimeUp() {
+  // Count remaining unanswered questions as errors
+  const remaining = challengeQuestions.length - challengeIndex;
+  challengeErrors += remaining;
+  totalGameErrors += remaining;
+  trackEvent('level3_complete', { errors: challengeErrors, timeLeft: 0 });
+  showTransition(
+    '⏰',
+    '时间到！',
+    `你答对了 ${challengeQuestions.length - challengeErrors} 题\n继续加油！`,
+    () => { initLevel4(); showScreen('level4-screen'); }
+  );
+}
+
+function nextChallenge() {
+  challengeIndex++;
+  if (challengeIndex >= challengeQuestions.length) {
+    clearInterval(challengeTimer);
+    trackEvent('level3_complete', { errors: challengeErrors, timeLeft: challengeSeconds });
+    showTransition(
+      'TIP',
+      '最后一步！',
+      '学会 3 个课堂暗号\n上课遇到问题就不怕啦！',
+      () => { initLevel4(); showScreen('level4-screen'); }
+    );
+  } else {
+    renderChallenge();
+  }
+}
+
+// ===== Level 4: Scenario =====
+function initLevel4() {
+  scenarioIndex = 0;
+  scenarioErrors = 0;
+  renderScenario();
+}
+
+function renderScenario() {
+  const container = document.getElementById('scenario-container');
+  const s = SCENARIO_DATA[scenarioIndex];
+
+  const options = shuffle([
+    { text: s.correct, isCorrect: true },
+    { text: s.wrongs[0], isCorrect: false },
+    { text: s.wrongs[1], isCorrect: false },
+  ]);
+  const labels = ['A', 'B', 'C'];
+
+  container.innerHTML = `
+    <div class="scenario-scene fade-in">
+      <div class="scenario-emoji">${s.label}</div>
+      <div class="scenario-text">${s.scene}</div>
+    </div>
+    <div class="scenario-instruction">你会怎么做？</div>
+    <div class="quiz-options" id="scenario-options">
+      ${options.map((opt, i) => `
+        <div class="quiz-option fade-in" style="animation-delay:${i * 0.1}s"
+             data-correct="${opt.isCorrect}" onclick="onScenarioSelect(this)">
+          <div>
+            <span class="label">${labels[i]}.</span>
+            <span class="text-en">${opt.text}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="scenario-feedback"></div>
+    <button class="btn btn-primary btn-small quiz-next-btn" id="scenario-next-btn"
+            style="display:none" onclick="nextScenario()">下一题 →</button>
+    <div class="quiz-progress">第 ${scenarioIndex + 1} / 6 题</div>
+  `;
+}
+
+function onScenarioSelect(el) {
+  const isCorrect = el.dataset.correct === 'true';
+  const s = SCENARIO_DATA[scenarioIndex];
+  const feedback = document.getElementById('scenario-feedback');
+  const options = document.querySelectorAll('#scenario-options .quiz-option');
+
+  if (isCorrect) {
+    el.classList.add('correct');
+    options.forEach(o => o.classList.add('disabled'));
+    feedback.className = 'quiz-feedback show success fade-in';
+    feedback.textContent = '答对了！' + s.feedbackOk;
+    vibrate(30);
+    document.getElementById('scenario-next-btn').style.display = 'block';
+  } else {
+    el.classList.add('wrong');
+    el.classList.add('disabled');
+    scenarioErrors++;
+    totalGameErrors++;
+    feedback.className = 'quiz-feedback show fail fade-in';
+    feedback.textContent = '提示：' + s.feedbackWrong;
+    vibrate(100);
+  }
+}
+
+function nextScenario() {
+  scenarioIndex++;
+  if (scenarioIndex >= SCENARIO_DATA.length) {
+    trackEvent('level4_complete', { errors: scenarioErrors });
+    spawnConfetti();
+    showScreen('level4-summary-screen');
+  } else {
+    renderScenario();
+  }
+}
+
+function onSummaryNext() {
+  showResult();
+}
+
+// ===== Result =====
+function showResult() {
+  // Star rating based on total errors across all levels
+  let stars = 3;
+  if (totalGameErrors >= 1 && totalGameErrors <= 2) stars = 2;
+  if (totalGameErrors >= 3) stars = 1;
+
+  trackEvent('game_complete', { stars, totalErrors: totalGameErrors });
+
+  const titles = {
+    3: '太棒了！',
+    2: '很不错！',
+    1: '继续加油！',
+  };
+  const descs = {
+    3: '你已经为上课做好准备啦！\n疑问词都认识了，暗号也学会了，\nJessica 在等你哦！',
+    2: '你已经准备得很好了！\n再练一次就能全对啦！',
+    1: '没关系，多练几次就熟啦！\n可以看看海报复习一下哦～',
+  };
+
+  document.getElementById('result-title').textContent = titles[stars];
+  document.getElementById('result-desc').textContent = descs[stars];
+
+  // Animate stars
+  const starsEl = document.getElementById('result-stars');
+  starsEl.innerHTML = '';
+
+  showScreen('result-screen');
+
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => {
+      const span = document.createElement('span');
+      span.className = 'star-anim ' + (i < stars ? 'star-filled' : 'star-empty');
+      span.textContent = i < stars ? '\u2605' : '\u2606';
+      starsEl.appendChild(span);
+    }, 300 + i * 300);
+  }
+
+  if (stars === 3) {
+    setTimeout(() => spawnConfetti(), 500);
+  }
+}
+
+// ===== Window resize =====
+window.addEventListener('resize', () => {
+  if (document.getElementById('level1-screen').classList.contains('active')) {
+    resizeCanvas();
+    drawConnections();
+  }
+});
+</script>
+</body>
+</html>

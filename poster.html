@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<!-- Open Graph / 微信分享 -->
+<meta property="og:title" content="6 个问题词速查表 - 斑马口语">
+<meta property="og:description" content="What/Where/Who/When/How/Why 速查 + 3 个课堂暗号，课前扫一眼！">
+<meta property="og:image" content="/share-thumb.png">
+<meta property="og:type" content="website">
+<title>6 个问题词速查表 - 斑马口语</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .poster {
+    width: 375px;
+    background: linear-gradient(180deg, #FFF8F0 0%, #FFFFFF 10%, #FFFFFF 90%, #FFF8F0 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+  }
+
+  /* Header */
+  .poster-header {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    padding: 28px 24px 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .poster-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .poster-header p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  /* Word Card */
+  .word-card {
+    margin: 0 16px;
+    padding: 18px 16px;
+    border-bottom: 1px solid #f0e8e0;
+    display: flex;
+    gap: 14px;
+  }
+  .word-card:last-of-type {
+    border-bottom: none;
+  }
+
+  .word-badge {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+  }
+  .word-badge .word {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .word-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .word-meaning {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2D3436;
+    margin-bottom: 4px;
+  }
+  .word-direction {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .word-template {
+    font-size: 13px;
+    color: #999;
+    font-family: 'SF Mono', 'Menlo', monospace;
+    line-height: 1.6;
+  }
+
+  /* Secret Codes Section */
+  .codes-section {
+    margin: 16px 16px 0;
+    padding: 20px 16px;
+    background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);
+    border-radius: 12px;
+  }
+  .codes-section h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #2D3436;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .code-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+  }
+  .code-item:last-child { margin-bottom: 0; }
+  .code-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .code-item .code-label { font-size: 13px; color: #666; }
+  .code-item .code-phrase {
+    font-size: 15px; font-weight: 700; color: #2D3436;
+  }
+
+  /* Tips */
+  .tips-section {
+    margin: 8px 16px 0;
+    padding: 16px;
+    background: #FFF3E0;
+    border-radius: 12px;
+  }
+  .tips-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #E65100;
+    margin-bottom: 8px;
+  }
+  .tips-section p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.7;
+  }
+  .tips-highlight {
+    display: inline-block;
+    background: #FFE0B2;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #E65100;
+  }
+
+  /* Footer */
+  .poster-footer {
+    text-align: center;
+    padding: 20px 16px 24px;
+    color: #bbb;
+    font-size: 12px;
+  }
+  .poster-footer .brand {
+    font-size: 14px;
+    font-weight: 600;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  /* Save Button */
+  .save-btn {
+    margin-top: 16px;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255,107,107,0.3);
+  }
+  .save-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Overlay */
+  .save-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .save-overlay.show { display: flex; }
+  .save-overlay img {
+    max-width: 90%;
+    max-height: 70vh;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .save-overlay .hint {
+    color: #fff;
+    font-size: 15px;
+    margin-top: 16px;
+    text-align: center;
+    opacity: 0.9;
+  }
+  .save-overlay .close-btn {
+    margin-top: 16px;
+    padding: 10px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Responsive: on wider screens, scale for 750px export */
+  @media screen and (min-width: 750px) {
+    .poster { width: 375px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster" id="poster">
+  <!-- Header -->
+  <div class="poster-header">
+    <h1>和 Jessica 上课必备</h1>
+    <p>6 个问题词速查表</p>
+  </div>
+
+  <!-- What -->
+  <div class="word-card">
+    <div class="word-badge" style="background:#FF6B6B">
+      <span class="word">What</span>
+    </div>
+    <div class="word-content">
+      <div class="word-meaning">What → 在问「什么」</div>
+      <div class="word-direction">回答一个东西或一件事</div>
+      <div class="word-template">"I like ___."&nbsp;&nbsp;"It's a ___."</div>
+    </div>
+  </div>
+
+  <!-- Where -->
+  <div class="word-card">
+    <div class="word-badge" style="background:#4ECDC4">
+      <span class="word">Where</span>
+    </div>
+    <div class="word-content">
+      <div class="word-meaning">Where → 在问「哪里」</div>
+      <div class="word-direction">回答一个地方</div>
+      <div class="word-template">"It's on/in ___."</div>
+    </div>
+  </div>
+
+  <!-- Who -->
+  <div class="word-card">
+    <div class="word-badge" style="background:#45B7D1">
+      <span class="word">Who</span>
+    </div>
+    <div class="word-content">
+      <div class="word-meaning">Who → 在问「谁」</div>
+      <div class="word-direction">回答一个人</div>
+      <div class="word-template">"My friend ___."</div>
+    </div>
+  </div>
+
+  <!-- When -->
+  <div class="word-card">
+    <div class="word-badge" style="background:#FFA07A">
+      <span class="word">When</span>
+    </div>
+    <div class="word-content">
+      <div class="word-meaning">When → 在问「什么时候」</div>
+      <div class="word-direction">回答一个时间</div>
+      <div class="word-template">"In the morning."</div>
+    </div>
+  </div>
+
+  <!-- How -->
+  <div class="word-card">
+    <div class="word-badge" style="background:#98D8C8">
+      <span class="word">How</span>
+    </div>
+    <div class="word-content">
+      <div class="word-meaning">How → 在问「怎么样」</div>
+      <div class="word-direction">回答一种感受或方式</div>
+      <div class="word-template">"I'm happy!"&nbsp;&nbsp;"By bus."</div>
+    </div>
+  </div>
+
+  <!-- Why -->
+  <div class="word-card">
+    <div class="word-badge" style="background:#C49CDE">
+      <span class="word">Why</span>
+    </div>
+    <div class="word-content">
+      <div class="word-meaning">Why → 在问「为什么」</div>
+      <div class="word-direction">用 Because... 开头</div>
+      <div class="word-template">"Because it's fun!"</div>
+    </div>
+  </div>
+
+  <!-- Secret Codes -->
+  <div class="codes-section">
+    <h3>课堂暗号速查</h3>
+    <div class="code-item">
+      <div class="code-num">1</div>
+      <div>
+        <div class="code-label">听不懂？</div>
+        <div class="code-phrase">"Say it again!"</div>
+      </div>
+    </div>
+    <div class="code-item">
+      <div class="code-num">2</div>
+      <div>
+        <div class="code-label">不会答？</div>
+        <div class="code-phrase">"I don't know."</div>
+      </div>
+    </div>
+    <div class="code-item">
+      <div class="code-num">3</div>
+      <div>
+        <div class="code-label">想说但说不出？</div>
+        <div class="code-phrase">慢慢说就好，她会等你</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="tips-section">
+    <h3>小提示</h3>
+    <p>
+      先记住这三个最常出现的：<br>
+      <span class="tips-highlight">What = 什么</span>
+      <span class="tips-highlight">Where = 哪里</span>
+      <span class="tips-highlight">How = 怎样</span>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="poster-footer">
+    <div class="brand">斑马口语 · AI 外教 1 对 1</div>
+    <div>点击下方按钮保存图片</div>
+  </div>
+</div>
+
+<button class="save-btn" onclick="savePoster()">保存图片</button>
+
+<div class="save-overlay" id="save-overlay">
+  <img id="save-img" src="" alt="海报图片">
+  <div class="hint">长按图片保存到手机</div>
+  <button class="close-btn" onclick="closeOverlay()">关闭</button>
+</div>
+
+<script>
+function savePoster() {
+  const poster = document.getElementById('poster');
+  html2canvas(poster, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#FFFFFF',
+  }).then(canvas => {
+    const img = document.getElementById('save-img');
+    img.src = canvas.toDataURL('image/png');
+    document.getElementById('save-overlay').classList.add('show');
+  });
+}
+
+function closeOverlay() {
+  document.getElementById('save-overlay').classList.remove('show');
+}
+</script>
+
+</body>
+</html>
